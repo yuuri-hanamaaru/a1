@@ -8,6 +8,7 @@
     //---------250331-526-641-1834編集
     //---------250422-上記をWP-雨海に対応
     //---------250423-641-1834-WP-天晴に対応
+    //---------250825-531-652-1847-海月雲ろあに対応
     
     //---------
     // Wiki拡張本体
@@ -528,6 +529,7 @@
                 case 'hololivetv': // ホロライブ
                 case 'mochi8hiyoko': // もちぷろ
                 case 'weather_planet': // ウェザプラ
+                case 'kurageuroa': // 海月雲ろあ
                     castRow.push('')
                     break
             }
@@ -644,6 +646,11 @@
                 }
                 // ウェザプラ
                 if (this.wikiId === 'weather_planet' && !(name.startsWith('ウェザプラ') || name.startsWith('共通')|| name.startsWith('WeatherPlanet'))) {
+                    applyFilter(2, name) // オリジナルソング
+                    applyFilter(3, name) // 歌ってみた
+                    applyFilter(4, name) // イベント
+                }
+                if (this.wikiId === 'kurageuroa' && !name.startsWith('ろあ')) {
                     applyFilter(2, name) // オリジナルソング
                     applyFilter(3, name) // 歌ってみた
                     applyFilter(4, name) // イベント
@@ -1835,6 +1842,10 @@
             this.membersData = {
                 ruka:         {yt: 'UClS3cnIUM9yzsBPQzeyX_8Q', tw: '', name: '雨海ルカ', tag: '', handle:'@RukaCh.雨海ルカ'},
                 hinata:         {yt: 'UCBEdGV537X2NTkiwz54DTnA', tw: '', name: '天晴ひなた', tag: '', handle:'@HinataCh.天晴ひなた'}
+            }
+        } else if (this.wikiId === 'kurageuroa') {
+            this.membersData = {
+                roa:         {yt: 'UCLIpj4TmXviSTNE_U5WG_Ug', tw: '', name: '海月雲ろあ', tag: '', handle:'@KurageuRoa'},
             }
         } else {
             this.membersData = null
